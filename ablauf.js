@@ -313,7 +313,7 @@
         text: "Hier steht My Little Bett, nicht My Little Box.",
         stift: ["M52-64C40-79-46-80-56-62C-64-44 40-38 58-52C68-62 50-74 22-76"] },
       { name: "nummer", mitte: { x: 95, y: -202 }, abstand: p => strecke(p, 60, 134, -205),
-        text: "76530 ist keine Kartennummer. Das ist eine Postleitzahl.",
+        text: "Das ist keine Kartennummer. Das sind zwei Postleitzahlen.",
         stift: ["M56-194C80-189 122-190 139-193", "M62-189C88-185 116-186 134-188"] }
     ];
     const offen = new Set(fehler);
@@ -466,7 +466,7 @@
     laufen = false; $("nebel").classList.remove("an");
   }
 
-  /* ---------- 9. Baden-Baden ---------- */
+  /* ---------- 9. Baden-Baden oder Würzburg ---------- */
   let fertig = false;
   async function aufgehen() {
     sag("", "");
@@ -475,11 +475,41 @@
     lauf(500, t => $("rahmen").setAttribute("opacity", 1 - t));
     await lauf(1500, ausschnitt, sanft);
     fertig = true; ausschnitt(1); $("karte").classList.remove("an"); $("buehne").style.display = "none";
-    sag("Wir fahren nach Baden-Baden!", "Ein Wochenende für uns drei. Die Box war nur ein Spaß.");
+    sag("Baden-Baden …", "Wir drei machen eine Reise. Die Box war nur ein Spaß.");
+    zitter([30, 60, 30]);
+    await pause(1500);
+    await knopf("Weiterfahren");
+    sag("", "");
+    $("fahrt").classList.add("weiter");
+    await pause(ruhig ? 200 : 2300);
+    sag("… oder Würzburg?", "Ein Wochenende für uns drei. Du darfst wählen.");
     zitter([30, 60, 30]);
     $("echt").hidden = false; spiel.classList.add("frei");
-    await pause(1500);
-    for (; ;) { await knopf("Zum Gutschein"); $("knopf").hidden = false; $("echt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
+    await pause(900);
+    for (let text = "Ziel wählen"; ; text = gewaehlt < 0 ? "Ziel wählen" : "Zum Gutschein") {
+      await knopf(text); $("knopf").hidden = false;
+      $($("knopf").textContent === "Ziel wählen" ? "echt" : "schein").scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  // Imane wählt: Gutschein und großes Bild richten sich danach
+  let gewaehlt = -1;
+  const MERKER = "geschenk-ziel";
+  function gutschein() {
+    const z = TEXTE.ziele[gewaehlt];
+    $("e-titel").textContent = "Gutschein für ein Wochenende in " + (z ? z.name : TEXTE.ziele.map(q => q.name).join(" oder "));
+    $("e-programm").textContent = z ? z.programm : "Wähle zuerst dein Ziel";
+    $("ziele").classList.toggle("gewaehlt", !!z);
+    [...$("ziele").children].forEach((k, i) => k.setAttribute("aria-pressed", i === gewaehlt));
+  }
+  function waehlen(i) {
+    const erstes = gewaehlt < 0; gewaehlt = i; gutschein(); zitter(25);
+    try { localStorage.setItem(MERKER, TEXTE.ziele[i].name); } catch { }
+    $("fahrt").classList.add("sofort"); $("fahrt").classList.toggle("weiter", i === 1);
+    sag(`Wir fahren nach ${TEXTE.ziele[i].name}!`, "Ein Wochenende für uns drei.");
+    if ($("knopf").textContent === "Ziel wählen") $("knopf").textContent = "Zum Gutschein";
+    for (const n of ["e-titel", "e-programm"]) { $(n).classList.remove("neu"); void $(n).offsetWidth; $(n).classList.add("neu"); }
+    if (erstes) setTimeout(() => $("schein").scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "center" }), 650);
   }
 
   /* ---------- Aufbau ---------- */
@@ -487,12 +517,21 @@
   $("buehne").innerHTML = BILD.buehne(TEXTE.name);
   $("karte").innerHTML = BILD.karte();
   $("baden").innerHTML = BILD.baden();
+  $("wuerzburg").innerHTML = BILD.wuerzburg();
+  $("naht").innerHTML = BILD.naht();
   $("wellen1").innerHTML = BILD.wellen(3, 13);
   $("wellen2").innerHTML = BILD.wellen(8, 12);
   $("ufer").innerHTML = BILD.ufer();
   $("effekte").innerHTML = `<circle id="schall" r="34" fill="none" stroke="#fff" stroke-width="4" opacity="0"/><g id="finger" opacity="0"><circle r="21" fill="#fff" opacity=".35"/><circle r="13" fill="#fff"/></g>${BILD.konfetti()}`;
-  for (const k of ["fuer", "wann", "programm", "gueltig", "nachricht", "absender"]) $("e-" + k).textContent = TEXTE[k];
+  for (const k of ["fuer", "wann", "gueltig", "nachricht", "absender"]) $("e-" + k).textContent = TEXTE[k];
   $("aufloesung").append(...TEXTE.aufloesung.map(([a, b]) => mach("li", {}, mach("s", {}, a), mach("b", {}, b))));
+  TEXTE.ziele.forEach((z, i) => {
+    const k = mach("button", { type: "button", onclick: () => waehlen(i) });
+    k.innerHTML = `<svg viewBox="44 128 312 270" aria-hidden="true"><use href="#szene-${i}"/></svg>`;
+    k.append(mach("span", {}, mach("i"), z.name)); $("ziele").append(k);
+  });
+  try { gewaehlt = TEXTE.ziele.findIndex(z => z.name === localStorage.getItem(MERKER)); } catch { }
+  gutschein();
   $("nochmal").onclick = () => location.reload();
   for (const b of ["b2-schatten", "b3-schatten"]) $(b).setAttribute("opacity", 0);
   schleife(ZUG0);

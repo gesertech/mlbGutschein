@@ -6,7 +6,13 @@ const TEXTE = {
 
   // Der echte Gutschein ganz unten auf der Seite
   wann: "An einem Wochenende, das wir zusammen aussuchen",
-  programm: "Kultur, Stadt, Spaziergänge und die typische Erholung in Baden-Baden",
+
+  // Die beiden Ziele: Imane sucht sich eins aus
+  ziele: [
+    { name: "Baden-Baden", programm: "Kultur, Stadt, Spaziergänge und die typische Erholung in Baden-Baden" },
+    { name: "Würzburg", programm: "Kultur, Stadt und Spaziergänge am Main" }
+  ],
+
   gueltig: "Dieses Mal wirklich",
   nachricht: "Frohe Weihnachten, Imane. Such dir ein schönes Wochenende aus.",
 
@@ -22,7 +28,7 @@ const TEXTE = {
     ["12 Monate", "1 Wochenende"],
     ["Überraschungen", "Übernachtungen"],
     ["My Little Box", "My Little Bett"],
-    ["Kartennummer 76530", "Postleitzahl von Baden-Baden"],
+    ["Kartennummer 76530 97070", "Baden-Baden und Würzburg"],
     ["Der Schlüssel in der Box", "Unser Hotelzimmer"],
     ["Lieferung nach Hause", "Wir fahren zusammen hin"]
   ]

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Mansalva&family=Playfair+Display:ital,wght@0,600;1,900&family=Poppins:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <noscript>Für dieses Geschenk muss JavaScript eingeschaltet sein.</noscript>
@@ -18,7 +18,11 @@
   <section id="spiel">
     <svg id="buehne" class="ebene" viewBox="0 0 400 640" aria-hidden="true"></svg>
     <div id="aussicht" class="ebene">
-      <svg id="baden" class="ebene" viewBox="0 0 400 640" role="img" aria-label="Baden-Baden im Abendlicht. Das Wort Baden steht am Ufer und spiegelt sich im Fluss."></svg>
+      <div id="fahrt" class="ebene">
+        <svg id="baden" class="ebene" viewBox="0 0 400 640" role="img" aria-label="Baden-Baden im Abendlicht. Das Wort Baden steht am Ufer und spiegelt sich im Fluss."></svg>
+        <svg id="wuerzburg" class="ebene" viewBox="0 0 400 640" role="img" aria-label="Würzburg im Abendlicht mit Festung, Weinberg und Alter Mainbrücke."></svg>
+        <svg id="naht" class="ebene" viewBox="0 0 400 640" aria-hidden="true"></svg>
+      </div>
       <svg id="wellen1" class="ebene welle" viewBox="0 0 400 640" aria-hidden="true"></svg>
       <svg id="wellen2" class="ebene welle gegen" viewBox="0 0 400 640" aria-hidden="true"></svg>
       <svg id="ufer" class="ebene" viewBox="0 0 400 640" aria-hidden="true"></svg>
@@ -36,9 +40,15 @@
 
   <section id="echt" hidden>
     <div class="innen">
-      <article class="schein">
+      <div class="auswahl">
+        <h2 id="frage">Wohin fahren wir?</h2>
+        <p>Such dir ein Ziel aus. Du kannst deine Wahl auch noch ändern.</p>
+        <div id="ziele" role="group" aria-labelledby="frage"></div>
+      </div>
+
+      <article class="schein" id="schein">
         <div class="kopf">
-          <h2>Gutschein für ein Wochenende in Baden-Baden</h2>
+          <h2 id="e-titel" aria-live="polite"></h2>
         </div>
         <dl>
           <div><dt>Für</dt><dd id="e-fuer"></dd></div>
@@ -57,8 +67,8 @@
     </div>
   </section>
 </main>
-<script src="texte.js"></script>
-<script src="zeichnung.js"></script>
-<script src="ablauf.js"></script>
+<script src="texte.js?v=3"></script>
+<script src="zeichnung.js?v=3"></script>
+<script src="ablauf.js?v=3"></script>
 </body>
 </html>

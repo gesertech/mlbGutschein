@@ -35,6 +35,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 @keyframes da{from{opacity:0}}
 #spiel.abend #knopf{top:min(calc(var(--oy) + var(--s)*606px),calc(100% - 58px));background:var(--koralle);color:#fff}
 
+/* Zwei Städte nebeneinander: das Bild fährt am Fluss entlang */
+#fahrt{transition:transform 2.4s cubic-bezier(.6,0,.25,1)}
+#fahrt.sofort{transition:none}
+#fahrt.weiter{transform:translateX(-100%)}
+#wuerzburg,#naht{display:none;overflow:hidden}
+.abend #wuerzburg,.abend #naht{display:block}
+#wuerzburg{left:100%}
+#baden{width:calc(100% + 1px)} /* ein Pixel unter dem Nachbarbild, damit beim Fahren keine Lücke entsteht */
+/* Die Bäume ziehen schneller vorbei und stehen vor und nach der Fahrt außerhalb des Bildes */
+#naht{left:50%;overflow:visible;pointer-events:none;transform:translateX(calc(var(--s)*134px));transition:transform 2.4s cubic-bezier(.6,0,.25,1)}
+#fahrt.weiter #naht{transform:translateX(calc(var(--s)*-134px))}
+#fahrt.sofort #naht{transition:none}
+
 /* Schrift in den Zeichnungen */
 .s-abril{font-family:"Abril Fatface",Didot,Georgia,serif}
 .s-ring{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:2.3px}
@@ -77,6 +90,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 /* ---------- Der echte Gutschein ---------- */
 #echt{background:var(--navy);padding:clamp(40px,7vw,96px) max(5vw,18px) clamp(48px,7vw,96px)}
 #echt .innen{max-width:1080px;margin:0 auto;display:grid;gap:clamp(48px,6vw,80px);grid-template-columns:minmax(0,1fr)}
+.auswahl h2{font-size:clamp(32px,8.6vw,48px);line-height:1.08;margin-bottom:8px}
+.auswahl p{margin-bottom:22px;max-width:34em}
+#ziele{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,28px)}
+#ziele button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--creme);color:var(--navy);text-align:left;box-shadow:0 0 0 0 var(--koralle);transition:box-shadow .25s,opacity .25s}
+#ziele svg{display:block;width:100%;height:auto;aspect-ratio:1/1.05}
+#ziele span{display:flex;align-items:center;gap:9px;min-height:54px;padding:8px 12px;font-size:clamp(15px,4vw,20px)}
+#ziele i{flex:none;width:22px;height:22px;border:2px solid var(--navy);border-radius:50%}
+#ziele [aria-pressed=true]{box-shadow:0 0 0 5px var(--koralle)}
+#ziele [aria-pressed=true] i{border-color:var(--koralle);background:var(--koralle) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M2 9l4.5 4.5L15 4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E")}
+#ziele.gewaehlt [aria-pressed=false]{opacity:.62}
 .schein{background:var(--creme);color:var(--navy);border-radius:16px;
   -webkit-mask:radial-gradient(circle 13px at 0 var(--riss),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--riss),#0000 98%,#000) 100% 0/51% 100% no-repeat;
   mask:radial-gradient(circle 13px at 0 var(--riss),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--riss),#0000 98%,#000) 100% 0/51% 100% no-repeat;
@@ -96,6 +119,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .spur b{display:block;font-weight:600;font-size:20px;line-height:1.3}
 #nochmal{min-height:48px;padding:0 24px;border:1px solid var(--creme);border-radius:4px;background:none;color:var(--creme)}
 #nochmal:hover{background:var(--creme);color:var(--navy)}
-@media(min-width:860px){#echt .innen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(min-width:860px){#echt .innen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.auswahl{grid-column:1/-1}#ziele svg{aspect-ratio:1.7/1}}
 
-@media(prefers-reduced-motion:reduce){.abend.frei .welle,.neu,.ruckeln{animation:none}#einloesen{transition:none}}
+@media(prefers-reduced-motion:reduce){.abend.frei .welle,.neu,.ruckeln{animation:none}#einloesen,#fahrt,#naht{transition:none}}

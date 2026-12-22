@@ -165,7 +165,7 @@ const BILD = (() => {
         <rect x="-147" y="-219" width="294" height="438" rx="15" fill="none" stroke="#ffc7ae" stroke-width="1.500" opacity=".7"/>
         <circle r="2.500" fill="${CREME}"/>
         <g>${halb({ id: "a", ring: "MONATE VOLLER ÜBERRASCHUNGEN", wort: "Box", nr: "2412 2026" })}</g>
-        <g transform="rotate(180)">${halb({ id: "b", ring: "MONATE VOLLER ÜBERNACHTUNGEN", wort: "Bett", nr: "76530 76530" })}<g id="stift" fill="none" stroke="${NAVY}" stroke-width="3" stroke-linecap="round"></g></g>
+        <g transform="rotate(180)">${halb({ id: "b", ring: "MONATE VOLLER ÜBERNACHTUNGEN", wort: "Bett", nr: "76530 97070" })}<g id="stift" fill="none" stroke="${NAVY}" stroke-width="3" stroke-linecap="round"></g></g>
       </g></g></g>
       <g id="k-rueck" visibility="hidden">
         <g transform="translate(7 11)"><g class="k-spiegel"><g clip-path="url(#k-falt)"><rect x="52" y="130" width="296" height="440" rx="16" fill="#0d1535" opacity=".28"/></g></g></g>
@@ -175,8 +175,8 @@ const BILD = (() => {
 
   /* ---------- Baden-Baden ---------- */
   const UFER = 351;
-  function baden() {
-    const z = wuerfel(21);
+  // Werkzeug für beide Städte: Hügel, Tannen, Bäume, Häuser
+  function maler(z) {
     const huegel = (y, amp, s, f, buckel = []) => {
       let d = `M-720 ${UFER}`;
       for (let x = -720; x <= 1120; x += 16) {
@@ -210,6 +210,13 @@ const BILD = (() => {
         reihe(ze, j => reihe(sp, i => `<path d="M${r1(x + (i + .5) * w / sp - 1.4)} ${r1(b - h + 4 + j * 10.5)}h2.800v4.800h-2.800z" fill="${z() < .5 ? "#ffd27d" : "#7b5f72"}"/>`));
     };
     const waende = ["#fbe3c6", "#f6cfae", "#f3b99a", "#fff0da", "#e9c3a6"], daecher = ["#8c4a49", "#a55a4c", "#5b5273", "#704a5c"];
+    const laterne = x => `<g transform="translate(${x} 346)"><circle cy="-57" r="17" fill="#ffd98f" opacity=".28"/><path d="M0 0V-50M-5 0H5M-5-48H5" stroke="#16323b" stroke-width="2.400"/><circle cy="-57" r="7" fill="#fff0c4"/><path d="M-4-64H4L0-69Z" fill="#16323b"/></g>`;
+    const baum = (x, r, s) => { const t = wuerfel(s); return `<path d="M${x - 4} 348L${x - 2} ${330 - r}H${x + 2}L${x + 4} 348Z" fill="#16323b"/>` + reihe(7, i => { const a = i / 7 * 6.28, q = r * (.55 + t() * .2); return `<circle cx="${r1(x + Math.cos(a) * r * .55)}" cy="${r1(296 - r * .5 + Math.sin(a) * r * .5)}" r="${r1(q)}" fill="${Math.sin(a) + Math.cos(a) * .6 < 0 ? "#2f5a5c" : "#234850"}"/>`; }); };
+    return { huegel, tannen, laub, haus, laterne, baum, waende, daecher };
+  }
+
+  function baden() {
+    const z = wuerfel(21), { huegel, tannen, laub, haus, laterne, baum, waende, daecher } = maler(z);
     const nimm = a => a[Math.floor(z() * a.length)];
     let hinten = "", vorne = "";
     for (let x = -420; x < 830;) {
@@ -233,9 +240,6 @@ const BILD = (() => {
       ${reihe(3, i => `<path d="M${-63 + i * 9.500} -6v-14a3 3 0 0 1 6 0v14zM${38 + i * 9.500} -6v-14a3 3 0 0 1 6 0v14z" fill="#ffd27d"/>`)}
       <path d="M-34 0V-38H34V0Z" fill="#c07f66"/><path d="M-37-47H37V-38H-37Z" fill="#fff6e6"/><path d="M-37-41H37V-38H-37Z" fill="#e3c3a2"/><path d="M-32-52H32V-47H-32Z" fill="#fbe6cb"/>
       ${reihe(8, i => `<path d="M${-33.500 + i * 9}-38h4v38h-4z" fill="#fff6e6"/><path d="M${-31 + i * 9}-38h1.500v38h-1.500z" fill="#e3c3a2"/>`)}</g>`;
-    const laterne = x => `<g transform="translate(${x} 346)"><circle cy="-57" r="17" fill="#ffd98f" opacity=".28"/><path d="M0 0V-50M-5 0H5M-5-48H5" stroke="#16323b" stroke-width="2.400"/><circle cy="-57" r="7" fill="#fff0c4"/><path d="M-4-64H4L0-69Z" fill="#16323b"/></g>`;
-    const baum = (x, r, s) => { const t = wuerfel(s); return `<path d="M${x - 4} 348L${x - 2} ${330 - r}H${x + 2}L${x + 4} 348Z" fill="#16323b"/>` + reihe(7, i => { const a = i / 7 * 6.28, q = r * (.55 + t() * .2); return `<circle cx="${r1(x + Math.cos(a) * r * .55)}" cy="${r1(296 - r * .5 + Math.sin(a) * r * .5)}" r="${r1(q)}" fill="${Math.sin(a) + Math.cos(a) * .6 < 0 ? "#2f5a5c" : "#234850"}"/>`; }); };
-
     const land = `<g id="land">
       ${huegel(214, 15, 1.2, "#e0937f", [[70, 34, 70], [560, 40, 120], [-260, 36, 110]])}
       <path d="M67 172h6l-1-13h-4z" fill="#e0937f"/>
@@ -252,13 +256,73 @@ const BILD = (() => {
       <linearGradient id="wasser" gradientUnits="userSpaceOnUse" x1="0" y1="${UFER}" x2="0" y2="600"><stop stop-color="#f3b895"/><stop offset=".45" stop-color="#c98188"/><stop offset="1" stop-color="#3f4d80"/></linearGradient>
       <linearGradient id="tiefe" gradientUnits="userSpaceOnUse" x1="0" y1="${UFER}" x2="0" y2="560"><stop stop-color="${NAVY}" stop-opacity=".1"/><stop offset="1" stop-color="${NAVY}" stop-opacity=".45"/></linearGradient>
       <clipPath id="nass"><rect x="-900" y="${UFER}" width="2200" height="900"/></clipPath></defs>
-      <rect x="-900" y="-900" width="2200" height="1260" fill="url(#himmel)"/>
+      <g id="szene-0"><rect x="-900" y="-900" width="2200" height="1260" fill="url(#himmel)"/>
       <g fill="#fff3d2"><circle cx="292" cy="196" r="92" opacity=".16"/><circle cx="292" cy="196" r="60" opacity=".28"/><circle cx="292" cy="196" r="33"/></g>
       <g fill="none" stroke="#8b3f45" stroke-width="1.800" stroke-linecap="round"><path d="M96 158q5-5 8 0q4-5 8 0M122 146q4-4 7 0q3-4 7 0M80 142q3-4 6 0q3-4 6 0"/></g>
       ${land}
       <rect x="-900" y="${UFER}" width="2200" height="900" fill="url(#wasser)"/>
       <g clip-path="url(#nass)"><use href="#land" transform="translate(0 ${UFER * 2 - 2}) scale(1 -1)" opacity=".72"/><g fill="#ffe9bf" opacity=".55">${reihe(9, i => { const b = 34 - Math.abs(i - 3) * 4, y = 482 + i * 11; return `<path d="M${292 - b + (i % 2) * 6} ${y}q${b} ${-3 - i * .3} ${b * 2} 0q${-b} ${3 + i * .3} ${-b * 2} 0z"/>`; })}</g><rect x="-900" y="${UFER}" width="2200" height="900" fill="url(#tiefe)"/></g>
-      <rect x="-900" y="346" width="2200" height="6" fill="#e2b592"/><rect x="-900" y="346" width="2200" height="1.500" fill="#fff0da"/><rect x="-900" y="352" width="2200" height="4" fill="${NAVY}" opacity=".3"/>`;
+      <rect x="-900" y="346" width="2200" height="6" fill="#e2b592"/><rect x="-900" y="346" width="2200" height="1.500" fill="#fff0da"/><rect x="-900" y="352" width="2200" height="4" fill="${NAVY}" opacity=".3"/></g>`;
+  }
+
+  /* ---------- Würzburg: Alte Mainbrücke, Festung, Käppele ---------- */
+  function wuerzburg() {
+    const z = wuerfel(77), { huegel, laub, haus, baum, waende, daecher } = maler(z);
+    const nimm = a => a[Math.floor(z() * a.length)];
+    let haeuser = "";
+    for (let x = -700; x < 1100;) {
+      const w = 19 + z() * 15, h = 17 + z() * 13;
+      if (z() < (x > -20 && x < 420 ? .93 : .55)) haeuser += haus(x, 283, w, h, 9 + z() * 6, nimm(waende), nimm(daecher));
+      x += w + z() * 7;
+    }
+    // Weinberg unter der Festung: geschwungene Rebzeilen
+    const berg = "M-70 351C-10 330 40 262 98 226Q120 212 150 211H286Q312 212 330 226C372 262 420 322 500 351Z";
+    const reben = reihe(17, i => `<path d="M${-60 + i * 9} ${352 - i * 1.5}Q${60 + i * 9} ${300 - i * 5} ${104 + i * 13} ${222 + (i % 2)}" stroke="${i % 2 ? "#5f7b45" : "#a3ab5c"}"/>`)
+      + reihe(15, i => `<path d="M${250 + i * 15} 352Q${240 + i * 9} ${290 - i * 1.5} ${222 + i * 7.5} ${217 + i * .6}" stroke="${i % 2 ? "#4f6b41" : "#8d9a52"}"/>`);
+    const fenster = (x, y, n, a, b = 2.4, h = 4) => reihe(n, i => `<path d="M${r1(x + i * a)} ${y}h${b}v${h}h${-b}z" fill="${i % 3 === 1 ? "#ffd27d" : "#7b5f72"}"/>`);
+    const spitz = (x, w, b, h, dach, f = "#eeb48f", d = "#c98a68") => `<path d="M${x} ${b}v${-h}h${w}v${h}z" fill="${f}"/><path d="M${x} ${b}v${-h}h${r1(w * .36)}v${h}z" fill="${d}"/><path d="M${x - 1.5} ${b - h}L${x + w / 2} ${b - h - dach}L${x + w + 1.5} ${b - h}Z" fill="#8c4a49"/><path d="M${x - 1.5} ${b - h}L${x + w / 2} ${b - h - dach}V${b - h}Z" fill="#6d3a42"/><circle cx="${x + w / 2}" cy="${b - h - dach}" r=".9" fill="#ffe9bf"/>`;
+    const festung = `<g>
+      ${spitz(196, 15, 184, 33, 13)}${fenster(202, 158, 1, 1, 2.6, 4.5)}
+      <path d="M132 197V178H300V197Z" fill="#f3c19b"/><path d="M129 178L137 167H295L303 178Z" fill="#a55a4c"/><path d="M129 178L137 167H160L152 178Z" fill="#8c4a49"/>${fenster(145, 183, 17, 8.8)}
+      ${reihe(6, i => `<path d="M${150 + i * 25} 175l3-5l3 5z" fill="#6d3a42"/>`)}
+      <path d="M236 178V165a9 9 0 0 1 18 0V178Z" fill="#f7d2b0"/><path d="M235 166a10 10 0 0 1 20 0z" fill="#5b5273"/><path d="M244 157v-5h2v5z" fill="#fbe3c6"/>
+      ${spitz(122, 17, 200, 34, 16)}${spitz(293, 17, 200, 34, 16)}${fenster(129, 172, 1, 1, 2.8, 4.5)}${fenster(300, 172, 1, 1, 2.8, 4.5)}
+      <path d="M96 226L108 196H322L336 226Q216 214 96 226Z" fill="#dd9f7b"/><path d="M96 226L108 196H150L143 220Q118 222 96 226Z" fill="#b97b5e"/><path d="M107 196H323V199H107Z" fill="#f9d9b8"/>
+      ${reihe(7, i => `<path d="M${164 + i * 24} 200l-1.500 19" stroke="#b97b5e" stroke-width="1.500" fill="none"/>`)}
+      <path d="M318 224V208h13v18z" fill="#eeb48f"/><path d="M316 208l8.500-8l8.500 8z" fill="#8c4a49"/></g>`;
+    const zwiebel = (x, b, h) => `<path d="M${x - 3} ${b}v${-h}h6v${h}z" fill="#fff0da"/><path d="M${x - 3} ${b}v${-h}h2v${h}z" fill="#e3bf9d"/><path d="M${x - 3.600} ${b - h}c-1.500-4 2.600-4 3-9h1.200c.4 5 4.500 5 3 9z" fill="#5b5273"/>`;
+    const kaeppele = `<g>${zwiebel(371, 247, 19)}${zwiebel(388, 247, 19)}<path d="M366 251v-13h27v13z" fill="#fbe3c6"/><path d="M364 238q15.500-10 31 0z" fill="#5b5273"/>${zwiebel(379.500, 236, 5)}${fenster(369, 242, 4, 6, 2.2, 4)}</g>`;
+    // Brücke: Pfeiler alle 84 Einheiten, dazwischen Bögen
+    const OBEN = 306, pf = reihe(23, i => {
+      const x = -724 + i * 84;
+      return `<path d="M${x - 11} ${UFER}V324Q${x - 11} 318 ${x} 313Q${x + 11} 318 ${x + 11} 324V${UFER}Z" fill="#f0c49f"/><path d="M${x - 11} ${UFER}V324Q${x - 11} 318 ${x} 313V${UFER}Z" fill="#cf9775"/>`;
+    });
+    let boegen = "";
+    for (let i = 0; i < 22; i++) { const x = -724 + i * 84; boegen += `M${x + 11} ${UFER}V341C${x + 14} 312 ${x + 70} 312 ${x + 73} 341V${UFER}Z`; }
+    const heiliger = x => `<g transform="translate(${x} ${OBEN - 3})"><path d="M-5 0H5V-7H-5Z" fill="#f0c49f"/><path d="M-5 0H-1V-7H-5Z" fill="#cf9775"/><path d="M-4.500-7C-5-17-4-21-2-23.500H2C4-21 5-17 4.500-7Z" fill="#fff0da"/><path d="M-4.500-7C-5-17-4-21-2-23.500H-.5L-1.500-7Z" fill="#d9b594"/><circle cy="-26.300" r="2.700" fill="#fff0da"/><circle cy="-26.800" r="4.600" fill="none" stroke="#f2b94b" stroke-width=".9"/><path d="M4-19L7.500-25" stroke="#d9b594" stroke-width="1.600"/></g>`;
+    const bruecke = `<path d="${boegen}" fill="#6a4f63"/><path fill-rule="evenodd" d="M-900 ${OBEN}H1300V${UFER}H-900Z${boegen}" fill="#e2ab86"/>
+      ${pf}<path d="M-900 ${OBEN - 3}H1300V${OBEN + 3}H-900Z" fill="#fbe0c2"/><path d="M-900 ${OBEN + 3}H1300V${OBEN + 5}H-900Z" fill="#b97b5e"/>
+      ${[-640, -556, -472, -388, -304, -220, -136, -52, 32, 368, 452, 536, 620, 704, 788, 872].map(heiliger).join("")}`;
+    const wort = `<g class="s-abril" font-size="45" text-anchor="middle"><text x="202" y="${OBEN - 1.500}" textLength="282" lengthAdjust="spacingAndGlyphs" fill="#b9684f">WÜRZBURG</text><text x="200" y="${OBEN - 2.500}" textLength="282" lengthAdjust="spacingAndGlyphs" fill="#fff6e4">WÜRZBURG</text></g>`;
+    const land = `<g id="land-w">
+      ${huegel(216, 13, 4.1, "#e0937f", [[430, 26, 90], [-120, 30, 120]])}${huegel(240, 11, 1.3, "#b0708a", [[384, 16, 70], [-300, 26, 120], [640, 24, 130]])}
+      ${kaeppele}<path d="M352 262q2-11 11-8q4-7 11-3q7-5 12 0q8-4 11 3q9-1 9 8z" fill="#2f5a5c"/><path d="${berg}" fill="#7f8f50"/><g fill="none" stroke-width="2.200">${reben}</g>${festung}
+      ${haeuser}${laub(279, 9, 14, "#2f5a5c", 41)}${laub(291, 8, 12, "#1f414a", 23)}
+      ${baum(-190, 48, 12)}${baum(-330, 58, 13)}${baum(590, 56, 15)}${baum(720, 46, 16)}
+      ${bruecke}${wort}</g>`;
+    return `<g id="szene-1"><rect x="-900" y="-900" width="2200" height="1260" fill="url(#himmel)"/>
+      <g fill="#fff3d2"><circle cx="86" cy="178" r="80" opacity=".16"/><circle cx="86" cy="178" r="52" opacity=".28"/><circle cx="86" cy="178" r="29"/></g>
+      <g fill="none" stroke="#8b3f45" stroke-width="1.800" stroke-linecap="round"><path d="M322 160q5-5 8 0q4-5 8 0M350 150q4-4 7 0q3-4 7 0"/></g>
+      ${land}<rect x="-900" y="${UFER}" width="2200" height="900" fill="url(#wasser)"/>
+      <g clip-path="url(#nass)"><use href="#land-w" transform="translate(0 ${UFER * 2}) scale(1 -1)" opacity=".7"/><rect x="-900" y="${UFER}" width="2200" height="900" fill="url(#tiefe)"/></g>
+      <rect x="-900" y="${UFER - 1}" width="2200" height="3" fill="${NAVY}" opacity=".35"/></g>`;
+  }
+
+  // Bäume am Fluss: verdecken die Stelle, an der die beiden Bilder zusammenstoßen
+  function naht() {
+    const { baum } = maler(wuerfel(5));
+    const gruppe = `<path d="M96 351V338Q200 322 304 338V351Z" fill="#1f414a"/>${[[118, 36, 21], [160, 50, 22], [206, 62, 23], [250, 50, 24], [288, 36, 25]].map(b => baum(...b)).join("")}`;
+    return `<g id="baumgruppe">${gruppe}</g><g opacity=".78"><use href="#baumgruppe" transform="translate(0 ${UFER * 2}) scale(1 -1)"/></g>`;
   }
 
   function wellen(seed, n) {
@@ -286,5 +350,5 @@ const BILD = (() => {
 
   const konfetti = () => reihe(44, i => `<rect class="schnipsel" x="-4" y="-6" width="${6 + i % 4}" height="${9 + i % 5}" rx="1" fill="${["#d9432f", "#fbeedd", "#efc3cb", "#f0a184", "#7f93d6"][i % 5]}" visibility="hidden"/>`);
 
-  return { buehne, karte, baden, wellen, ufer, konfetti };
+  return { buehne, karte, baden, wuerzburg, naht, wellen, ufer, konfetti };
 })();
