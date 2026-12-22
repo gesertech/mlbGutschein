@@ -1,0 +1,101 @@
+:root{
+  color-scheme:light;
+  --navy:#1c2a57; --creme:#fbeedd; --koralle:#d9432f; --terra:#d96c4d; --rosa:#efc3cb; --tinte:#161616;
+  /* s = Maßstab der Zeichnung, ox/oy = ihr Abstand vom Rand. Setzt ablauf.js. */
+  --s:1; --ox:0px; --oy:0px;
+}
+*{box-sizing:border-box;min-width:0}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--creme);font:400 16px/1.5 Poppins,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Abril Fatface",Didot,"Bodoni MT",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+button{font:600 16px/1.2 Poppins,"Segoe UI",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--navy)}
+
+/* ---------- Spielfläche ---------- */
+#spiel{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#spiel.frei{touch-action:auto}
+.ebene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#karte,#effekte,#ufer,.welle{pointer-events:none}
+/* Ebenen kosten Leistung: jede ist nur da, solange sie gebraucht wird */
+#aussicht,#karte,#nebel{display:none}
+#aussicht.an,#karte.an,#nebel.an{display:block}
+#nebel{position:absolute;border-radius:calc(var(--s)*14px)}
+
+#spiel header{position:absolute;left:0;right:0;bottom:calc(100% - var(--oy) - var(--s)*116px);padding:0 22px;text-align:center;pointer-events:none;transition:color .6s}
+#titel{font-size:clamp(26px,calc(var(--s)*35px),52px);line-height:1.08}
+#text{font-size:clamp(15px,calc(var(--s)*17px),21px);line-height:1.4;margin:.35em auto 0;max-width:30em;text-wrap:balance}
+#titel.mittel{font-size:clamp(23px,calc(var(--s)*29px),44px)}
+#spiel.abend header{color:var(--navy);bottom:calc(100% - var(--oy) - var(--s)*138px)}
+.neu{animation:auf .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes auf{from{opacity:0;transform:translateY(10px)}}
+
+#knopf{position:absolute;left:50%;top:calc(var(--oy) + var(--s)*584px);transform:translateX(-50%);min-height:46px;padding:0 28px;border:0;border-radius:4px;background:var(--creme);color:var(--navy);white-space:nowrap;animation:da .5s both}
+@keyframes da{from{opacity:0}}
+#spiel.abend #knopf{top:min(calc(var(--oy) + var(--s)*606px),calc(100% - 58px));background:var(--koralle);color:#fff}
+
+/* Schrift in den Zeichnungen */
+.s-abril{font-family:"Abril Fatface",Didot,Georgia,serif}
+.s-ring{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:2.3px}
+.s-zahl{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-style:italic;font-variant-numeric:lining-nums}
+.s-klein{font-family:Poppins,"Segoe UI",sans-serif;font-weight:400}
+.s-duenn{font-family:Poppins,"Segoe UI",sans-serif;font-weight:300}
+.s-hand{font-family:Mansalva,"Segoe Print",cursive}
+
+.abend.frei .welle{animation:treiben 9s ease-in-out infinite alternate}
+.abend.frei .welle.gegen{animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes treiben{from{transform:none}to{transform:translateX(16px)}}
+
+/* ---------- Das falsche Einlösen ---------- */
+#einloesen{position:absolute;inset:0;z-index:5;background:#fff;color:var(--tinte);overflow:hidden auto;overflow-x:clip;touch-action:pan-y;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#einloesen.da{transform:none}
+#einloesen .band{background:#642c37;color:#fff;font-size:14px;padding:9px 16px;text-align:center}
+#einloesen .marke{font-size:23px;text-align:center;padding:17px 16px;border-bottom:1px solid #ddd}
+#einloesen .marke b{font-family:"Abril Fatface",Didot,Georgia,serif;font-weight:400;letter-spacing:.02em}
+#einloesen .marke i{font-style:normal;font-weight:300}
+#einloesen .blatt{width:min(100%,520px);margin:0 auto;padding:clamp(24px,6vh,64px) 22px 32px}
+#einloesen .schritt{font-size:14px;color:#5c5c62;margin-bottom:6px}
+#einloesen h2{font:600 26px/1.2 Poppins,"Segoe UI",sans-serif;margin-bottom:24px;outline:0}
+#einloesen .wahl{display:grid;gap:10px}
+#einloesen .wahl button{min-height:56px;padding:0 18px;text-align:left;font-weight:400;background:#fff;color:var(--tinte);border:1px solid #b9b9bf;border-radius:0}
+#einloesen .wahl button:hover{border-color:var(--tinte)}
+#einloesen .wahl button.an{background:var(--tinte);color:#fff;border-color:var(--tinte)}
+#einloesen button:focus-visible{outline-color:#642c37;box-shadow:none}
+#einloesen .haupt{width:100%;min-height:54px;margin-top:26px;border:0;border-radius:0;background:var(--tinte);color:#fff}
+#einloesen ul{list-style:none;margin:0 0 26px;padding:0;min-height:102px}
+#einloesen li{padding:5px 0 5px 28px;background:no-repeat 0 9px/17px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M2 9l4.5 4.5L15 4' fill='none' stroke='%23161616' stroke-width='2'/%3E%3C/svg%3E")}
+#einloesen .stand{font-size:44px;line-height:1;font-weight:300;font-variant-numeric:tabular-nums;margin-bottom:12px}
+#einloesen .bahn{height:16px;width:62%;background:#e6e6ea}
+#einloesen .bahn i{display:block;height:100%;width:0;background:var(--terra)}
+#einloesen .bahn.voll i{background:#c23321}
+#einloesen .fehler{margin-top:26px}
+#einloesen .fehler h2{margin-bottom:8px;color:#b32c1b}
+.ruckeln{animation:ruckeln .45s}
+@keyframes ruckeln{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ---------- Der echte Gutschein ---------- */
+#echt{background:var(--navy);padding:clamp(40px,7vw,96px) max(5vw,18px) clamp(48px,7vw,96px)}
+#echt .innen{max-width:1080px;margin:0 auto;display:grid;gap:clamp(48px,6vw,80px);grid-template-columns:minmax(0,1fr)}
+.schein{background:var(--creme);color:var(--navy);border-radius:16px;
+  -webkit-mask:radial-gradient(circle 13px at 0 var(--riss),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--riss),#0000 98%,#000) 100% 0/51% 100% no-repeat;
+  mask:radial-gradient(circle 13px at 0 var(--riss),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--riss),#0000 98%,#000) 100% 0/51% 100% no-repeat;
+  --riss:190px}
+.schein .kopf{height:190px;display:flex;align-items:center;padding:0 26px;background:var(--terra);color:var(--creme)}
+.schein h2{font-size:clamp(28px,7.6vw,38px);line-height:1.1}
+.schein dl{margin:0;padding:24px 26px 6px;border-top:2px dashed #1c2a5766}
+.schein dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:9px 0}
+.schein dt{color:#5a6286}
+.schein dd{margin:0;font-weight:600}
+.gruss{padding:14px 26px 30px;font:400 21px/1.4 Mansalva,"Segoe Print",cursive}
+.gruss strong{display:block;font-weight:400;font-size:27px;margin-top:10px;color:#b83220}
+.spur h2{font-size:clamp(30px,8vw,42px);line-height:1.1;margin-bottom:18px}
+.spur ul{list-style:none;margin:0 0 34px;padding:0}
+.spur li{padding:13px 0;border-bottom:1px solid #fbeedd33}
+.spur s{display:block;color:#b9c0dc;text-decoration-color:var(--terra);text-decoration-thickness:2px}
+.spur b{display:block;font-weight:600;font-size:20px;line-height:1.3}
+#nochmal{min-height:48px;padding:0 24px;border:1px solid var(--creme);border-radius:4px;background:none;color:var(--creme)}
+#nochmal:hover{background:var(--creme);color:var(--navy)}
+@media(min-width:860px){#echt .innen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+
+@media(prefers-reduced-motion:reduce){.abend.frei .welle,.neu,.ruckeln{animation:none}#einloesen{transition:none}}
